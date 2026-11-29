@@ -27,6 +27,11 @@
 (setq use-short-answers t)
 (setq-default truncate-lines t)
 
+;; 仅让背景半透明，文字保持不透明
+(set-frame-parameter nil 'alpha-background 85)
+;; 同样加入默认列表，确保新 frame 生效
+(add-to-list 'default-frame-alist '(alpha-background . 85))
+
 (put 'upcase-region 'disabled nil)  ; C-x C-u
 (put 'downcase-region 'disabled nil)  ; C-x C-l
 (put 'narrow-to-region 'disabled nil) ; C-x n n
@@ -42,6 +47,7 @@
 (setq find-ls-option '("-exec ls -ldh {} +" . "-ldh")) ;; 解决 find-dired中文乱码问题
 (setq-default fill-column 120)
 (setq vc-handled-backends '(Git))
+
 
 
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
